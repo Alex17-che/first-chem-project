@@ -47,6 +47,19 @@ def ph_for_low_str_acid(row, ka):
     if round(row['factor'], 2) > 1:
         ph = 14 + np.log10(row['conc_analyt']) + np.log10(row['factor'] - 1) + np.log10(row['volume_analyt'] / (row['volume_analyt'] + row['volume_titr']))
         return ph
+def ph_for_low_base(row, kb):
+    if row['factor'] == 0:
+        ph = 14 + 0.5 * np.log10(row['conc_analyt'] * kb)
+        return ph
+    if 0 < round(row['factor'], 2) < 1:
+        ph = 14 + np.log10(kb) - np.log10(row['factor'] / (1 - row['factor'] ))
+        return ph
+    if round(row['factor'], 2) == 1:
+        ph = - 0.5 * np.log10((10**-14/kb) * row['conc_analyt'])
+        return ph
+    if round(row['factor'], 2) > 1:
+        ph = -np.log10(row['conc_analyt']) - np.log10(row['factor'] - 1) - np.log10(row['volume_analyt'] / (row['volume_analyt'] + row['volume_titr']))
+        return ph    
 
 
 class ph_curve:
